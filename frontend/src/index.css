@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* Colours come from an exam notebook: ballpoint blue, highlighter yellow, red pen.
+   Yellow always means "you teach"; tinted blue always means "you learn". */
+:root {
+  --bg: #ffffff;
+  --panel: #f5f5f3;
+  --raised: #ffffff;
+  --ink: #14162b;
+  --soft: #565a70;
+  --line: #dedfe3;
+  --pen: #2340d9;
+  --pen-ink: #2340d9;
+  --rail: #2340d9;
+  --tint: #e3e8ff;
+  --mark: #ffe45c;
+  --red: #c92a2e;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #11131d;
+  --panel: #1a1d2a;
+  --raised: #1e2130;
+  --ink: #eeeff6;
+  --soft: #a6aabf;
+  --line: #303447;
+  --pen: #4a63ee;
+  --pen-ink: #a3b2ff;
+  --rail: #1a2a8f;
+  --tint: #27305f;
+  --mark: #f5d94a;
+  --red: #ff8080;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Gabarito Variable', 'Figtree Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-pen: var(--pen);
+  --color-penink: var(--pen-ink);
+  --color-rail: var(--rail);
+  --color-tint: var(--tint);
+  --color-mark: var(--mark);
+  --color-onmark: #14162b;
+  --color-red: var(--red);
+}
+
+@layer base {
+  * { border-color: var(--line); min-width: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; }
+  h1 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 700; }
+  h2 { font-size: 1.3rem; font-weight: 650; }
+  h3 { font-size: 1.05rem; font-weight: 650; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
+  :focus-visible { outline: 3px solid var(--pen-ink); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(10 12 30 / 0.55); }
+}
+
+@utility field {
+  width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--raised); color: var(--ink);
+  &::placeholder { color: var(--soft); opacity: 0.8; }
+  &:focus { border-color: var(--pen-ink); outline: 3px solid var(--tint); outline-offset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

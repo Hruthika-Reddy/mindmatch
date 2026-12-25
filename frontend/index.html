@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2340d9" />
+  <meta name="description" content="Teach what you know, learn what you don't. Find a study partner who fits, and study together." />
+  <title>MindMatch</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <script>
+    // Set before the first paint, so dark mode doesn't flash white
+    const saved = localStorage.getItem('mm_theme');
+    document.documentElement.dataset.theme =
+      saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+</head>
+<body>
+  <noscript>MindMatch needs JavaScript to run.</noscript>
+  <div id="root"></div>
+  <script type="module" src="/src/index.tsx"></script>
+</body>
+</html>
